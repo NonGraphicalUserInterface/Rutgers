@@ -1,0 +1,35 @@
+\documentclass{article}
+
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{braket}
+\usepackage{mathrsfs}
+
+\author{Alex Wong}
+\title{Shankar Chapter 1, Reading 3}
+
+\begin{document}
+\section*{False Proof?}
+We prove here that, for any $\Omega \in \mathscr{L}(\mathbb{C}^n)$, there exists an orthonormal basis of $n$ eigenvectors $\ket{V_i}$ of $\Omega$, where $0 < i \leq n$, spanning $\mathbb{C}^n$.
+\begin{proof}
+Consider the as-yet-unproven hypothesis that, for any $\Omega \in \mathscr{L}(\mathbb{C}^n)$, there exists some $\ket{V}$ such that, for some $\lambda \in \mathbb{C}$, $\Omega \ket{V} = \lambda \ket{V}$, where $\ket{V} \neq \ket{0}$. This is logically equivalent to the statement $(\Omega - \lambda I)\ket{V} = \ket{0}$, where $I$ is the identity operator.In turn, this means that $\det{(\Omega - \lambda I)} = 0$. Since the determinant of any element of $\mathscr{L}(\mathbb{C}^n)$ is always representable by an $n$\textsuperscript{th}-degree polynomial, we may define the polynomial function
+\[\mathscr{P}^n(\lambda) := \det{(\Omega - \lambda I)}\]
+for any $\lambda \in \mathbb{C}$. By the Fundamental Theorem of Algebra, we know that there must exist $n$ such $\lambda$ (that is to say, $n$ solutions to $\det{(\Omega - \lambda I)} = 0$) which we denote as $\lambda_1, ..., \lambda_i, ..., \lambda_n$ for $0 < i \leq n$. Therefore, there exists some orthonormal vector in $\mathbb{C}^n$, which we denote as $\ket{V_1}$, for which $\Omega \ket{V_1} = \lambda_1 \ket{V_1}$.
+
+Consider some orthonormal basis $B := \{\ket{V_1}, ..., \ket{V_i}, ..., \ket{V_n}\}$ of $\mathbb{C}^n$, of which one of the elements is $\ket{V_1}$. We now consider $\mathbb{V}_1^\perp$, the subspace of $\mathbb{C}^n$ spanned by the basis $B \backslash \ket{V_1}$. We define $\Omega^{n-i} \in \mathscr{L}(\mathbb{C}^n)$ to be such that, for all $\ket{V_k} \in B$,
+\[\Omega^{n-i}\ket{V_k} =
+\begin{cases}
+\ket{0} & k < i \\
+\Omega \ket{V_k} & i \leq k
+\end{cases}
+\]
+
+Then, by the same logic that we have just used, if we define
+\[\mathscr{P}^{n-1}(\lambda) := \det{(\Omega^{n-1} - \lambda I)}\]
+such that
+\[\mathscr{P}^n(\lambda) = (\lambda - \lambda_1)\mathscr{P}^{n-1}(\lambda)\]
+we also have that $\mathscr{P}^{n-1}$ must have at least one root, which we call $\lambda_2$. Following the same logic, this then means that there exists some orthonormal $\ket{V_2} \in \mathbb{V}_1^\perp$ for which $\Omega^{n-1}\ket{V_2} = \Omega \ket{V_2} = \lambda_2 \ket{V_2}$. If we continue this process down until we reach $\Omega^{n-n}$, we see that there must be $n$ orthonormal eigenvectors of $\Omega$. Since they are all normal to one another, their basis must span $\mathbb{C}^n$.
+\end{proof}
+\end{document}

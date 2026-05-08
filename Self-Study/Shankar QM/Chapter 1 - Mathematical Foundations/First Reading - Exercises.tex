@@ -1,0 +1,43 @@
+\documentclass{article}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{braket}
+
+\title{First Reading -- Exercises}
+\author{Alex Wong}
+
+\begin{document}
+\maketitle
+\section*{Section 1.4}
+\subsection*{\textit{Exercise 1.4.1*}}
+\textit{In a space $\mathbb{V}^n$, prove that the set of all vectors $\{\ket{V^1_\perp}, \ket{V^2_{\perp}}, ...\}$ orthogonal to any $\ket{V} \neq \ket{0}$, form a subspace $\mathbb{V}^{n-1}$}.
+
+\begin{proof}
+Our proof is structured by first showing that the kernel of the linear functional defined by $\bra{V}$, $\mathbb{V}^\perp$ is indeed a subspace of $\mathbb{V}$, with $\dim{\mathbb{V}^\perp} = n - 1$, after which we show that it is spanned by any set of $n-1$ vectors orthogonal to $\ket{V}$.
+
+Consider the set that is the kernel of $\bra{V}$
+\[S := \ker{\bra{V}} := \{\ket{\omega} \in \mathbb{V} : \braket{V | \omega} = 0\}\]
+
+We now consider arbitrary $\omega, \omega_1, \omega_2, \in S$ and a constant $\lambda \in \mathbb{C}$. To prove that $S$ is a subspace, our first step is to establish additivity of $\bra{V}$:
+\[\braket{V | \omega_1 + \omega_2} = \braket{V | \omega_1} + \braket{V | \omega_2} = 0 + 0 = 0\]
+-- we see that $S$ is closed under addition.
+Next, we demonstrate homogeneity.
+\[\braket{V | \lambda \omega} = \lambda \braket{V | \omega} = \lambda \cdot 0 = 0\]
+We have thus shown that $S$ is indeed a vector space. Moreover, since we have exactly one linear constraint (namely, that, for all $\omega \in S$, $\braket{V | \omega} = 0$), it must be that $\dim{V^\perp} = \dim{\mathbb{V}} - 1 = n - 1$.
+
+We furthermore know that, for any vector space of dimension $m$, there exists some linearly independent basis which must contain precisely $m$ vectors. By the Gram-Schmidt Theorem, we may choose the $n - 1$ basis vectors of $S$ to all be orthogonal such that they are precisely the set $\{\ket{V^1_\perp}, \ket{V^2_\perp}, ..., \ket{V^{n-1}_\perp}\}$. By construction, these must all also be orthogonal to $\ket{V}$.
+
+So, we have shown that the the null space of $\bra{V}$ is an $(n-1)$-dimensional vector space, spanned by the set of vectors $\{\ket{V^1_\perp}, \ket{V^2_\perp}, ...\}$, forming a subspace $S = \mathbb{V}^{n-1}$ of $\mathbb{V}$. This establishes the theorem.
+\end{proof}
+
+\subsection*{\textit{Exercise 1.4.2}}
+\textit{Suppose $\mathbb{V}_1^{n_1}$ and $\mathbb{V}_2^{n_2}$ are two subspaces of $\mathbb{V}$ such that any element of $\mathbb{V}_1$ is orthogonal to any element of $\mathbb{V}_2$. Show that $\dim{\mathbb{V}_1 \oplus \mathbb{V}_2} = n_1 + n_2$.}
+
+\begin{proof}
+Consider the set $\mathbb{V}_1 \cap \mathbb{V}_2$. Since it is given that any $v_1 \in \mathbb{V}_1$ is orthogonal to all $v_2 \in \mathbb{V}_2$, any element of this intersection must be self-orthogonal; in particular, this forces that the unique element of $\mathbb{V}_1 \cap \mathbb{V}_2$ is the zero element. Therefore, the basis of the combined space $\mathbb{V}_1 \oplus \mathbb{V}_2$ is the union of the bases of $\mathbb{V}_1$ and $\mathbb{V}_2$. As such, we have that $\dim{\mathbb{V}_1 \oplus \mathbb{V}_2} = \dim{\mathbb{V}_1} + \dim{\mathbb{V}_2} = n_1 + n_2$, as desired.
+\end{proof}
+
+\end{document}

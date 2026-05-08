@@ -1,0 +1,45 @@
+\documentclass{exam}
+
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\title{Problems from Griffiths, Chapter 2, Reading 2}
+\author{Alexander Wong}
+
+\begin{document}
+\section*{Problem 2.1}
+\begin{questions}
+\question{Show that $\psi$ can always be taken to be \textit{real} -- unlike $\Psi$, which is necessarily complex.}
+\begin{parts}
+\part
+\part
+\begin{proof}
+We begin with a short proof of linearity; that is, that the solutions to the Schrödinger equation do, in general, form a vector space.
+
+Define the differential operator
+\begin{equation}
+\hat{S} := \hat{H} - \frac{\hat{p}^2}{2m} - \hat{V}(x)
+\label{eq: S_def}
+\end{equation}
+where $\hat{H} := i\hbar \partial_t$, $\hat{p} := -i\hbar \partial_x$ and $\hat{V}$ is an arbitrary linear operator. We then have that, for all solutions $u$ to the TDSE, $u \in \ker{\hat{S}}$ and therefore, since $\hat{S}$ is linear, that those solutions form a vector space.
+
+Therefore, for any such $u$, and given linearly independent $\psi_1, \psi_2 \in \ker{\hat{S}}$, there exist unique $a, b \in \mathbb{C}$ such that $u = a\psi_1 + b\psi_2$. However, our only requirements are that
+\[\int_{\mathbb{R}}|\psi|^2dx = 1\]
+and so any $\psi_3$ where $|\psi_3|^2 = |\psi_1|^2$ is also a valid solution under the constraint of Born's rule. $\Rightarrow$ finish later; trivial
+\end{proof}
+
+\part{If $\hat{V}(x)$ is even, then $\psi(x)$ can always be taken to be either even or odd.}
+\begin{proof}
+In this proof, we first show that $\psi$ may always be decomposed into two functions: the even $\psi_+$ and the odd $\psi_-$, such that $\psi = \psi_+ + \psi_-$. We then show that the solution space is the union of the solution spaces for $\psi_+$ and $\psi_-$, and that, therefore, $\psi$ may always be taken to be either even or odd.
+
+For our first step, we notice that we can decompose $\psi$ into even and odd parts as
+\[2\psi(x) = (\psi(x) + \psi(-x)) + (\psi(x) - \psi(-x))\]
+and so we define
+\[\psi_+(x) := \frac{\psi(x) + \psi(-x)}{2}, \psi_-(x) :=\frac{\psi(x) - \psi(-x)}{2}\]
+
+We define the linear differential operator $\hat{S}$ by \eqref{eq: S_def} as before. $\Rightarrow$ then the solution space is the direct sum... trivial
+\end{proof}
+\end{parts}
+\end{questions}
+\end{document}

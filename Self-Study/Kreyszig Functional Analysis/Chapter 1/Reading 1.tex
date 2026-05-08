@@ -1,0 +1,41 @@
+\documentclass{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\title{Chapter 1 -- Notes and Problems}
+
+\begin{document}
+\maketitle
+
+\section*{Introduction to Metric Spaces}
+\textbf{Definitions:}
+\begin{itemize}
+\item (M1) $d$ is real-valued, finite, nonneg.
+\item (M2) $d(x, y)=0$ iff $x = y$
+\item (M3) $d(x, y) = d(y, x)$
+\item (M4) $d(x, y) \leq d(x, z) + d(z, y)$ (the Triangle Inequality)
+\end{itemize}
+
+\textbf{Definition:}
+``Subspace" $(Y, \tilde{d})$ of $(X, d)$ obtained if we take subset $Y \subset X$ and restrict $d$ to $Y \times Y$; thus, metric on $Y$ is the restriction of $d$. $\tilde{d}$ is the metric ``induced" on $Y$ by $d$.
+
+\section*{Examples}
+\textit{1. $\mathbb{R}; d(x, y) = |x - y|$}
+\begin{proof}
+We know by its definition that $|\cdot|$ is always real-valued, finite and nonnegative, satisfying (M1). Then, as to (M2), we see evidently that, if $x = y$, then $d(x, y) = d(x, x) = |x - x| = 0$ for any $x, y \in \mathbb{R}$. We now consider $d(x, y) = 0$, without presuming that $x = y$. We know that the only real whose magnitude is $0$ is $0$ itself, giving us $x - y = 0$ -- that is, $x = y$, and so we have proven (M2). As to the third criterion, we have by definition of $|\cdot|$ that, for any $a, b \in \mathbb{R}$, $|a - b| = |b - a|$. Therefore, $|x - y| = |y - x|$ -- that is, $d(x, y) = d(y, x)$ for all $x, y \in \mathbb{R}$, proving (M3).
+
+Thankfully, proving (M4) is relatively simple. Independently of this problem, by the triangle inequality of $|\cdot|$ itself, we have that, for any $x, y, z \in \mathbb{R}$
+\[d(x, y) = |x - y| = |(x - z) - (y - z)| \leq |x - z| + |-(y - z)|\]
+\[\Rightarrow d(x, y) \leq d(x, z) + d(z, y)\]
+\end{proof}
+
+\textit{2. $\mathbb{R}^2; x = (\xi_1, \xi_2), y = (\eta_1, \eta_2), d(x, y) := \sqrt{(\xi_1 - \eta_1)^2 + (\xi_2 - \eta_2)^2}$}
+\begin{proof}
+
+\end{proof}
+
+\end{document}
+
