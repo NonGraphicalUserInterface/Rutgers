@@ -5,7 +5,10 @@
 \usepackage{amsthm}
 \usepackage{amssymb}
 
+\newtheorem{lemma}{Lemma}
+
 \title{Chapter 1 -- Notes and Problems}
+\author{Alex Wong}
 
 \begin{document}
 \maketitle
@@ -23,7 +26,7 @@
 ``Subspace" $(Y, \tilde{d})$ of $(X, d)$ obtained if we take subset $Y \subset X$ and restrict $d$ to $Y \times Y$; thus, metric on $Y$ is the restriction of $d$. $\tilde{d}$ is the metric ``induced" on $Y$ by $d$.
 
 \section*{Examples}
-\textit{1. $\mathbb{R}; d(x, y) = |x - y|$}
+\textit{2. $\mathbb{R}; d(x, y) = |x - y|$}
 \begin{proof}
 We know by its definition that $|\cdot|$ is always real-valued, finite and nonnegative, satisfying (M1). Then, as to (M2), we see evidently that, if $x = y$, then $d(x, y) = d(x, x) = |x - x| = 0$ for any $x, y \in \mathbb{R}$. We now consider $d(x, y) = 0$, without presuming that $x = y$. We know that the only real whose magnitude is $0$ is $0$ itself, giving us $x - y = 0$ -- that is, $x = y$, and so we have proven (M2). As to the third criterion, we have by definition of $|\cdot|$ that, for any $a, b \in \mathbb{R}$, $|a - b| = |b - a|$. Therefore, $|x - y| = |y - x|$ -- that is, $d(x, y) = d(y, x)$ for all $x, y \in \mathbb{R}$, proving (M3).
 
@@ -32,10 +35,81 @@ Thankfully, proving (M4) is relatively simple. Independently of this problem, by
 \[\Rightarrow d(x, y) \leq d(x, z) + d(z, y)\]
 \end{proof}
 
-\textit{2. $\mathbb{R}^2; x = (\xi_1, \xi_2), y = (\eta_1, \eta_2), d(x, y) := \sqrt{(\xi_1 - \eta_1)^2 + (\xi_2 - \eta_2)^2}$}
+\textit{3. $\mathbb{R}^2; x = (\xi_1, \xi_2), y = (\eta_1, \eta_2), d(x, y) := \sqrt{(\xi_1 - \eta_1)^2 + (\xi_2 - \eta_2)^2}$}
 \begin{proof}
 
+\textit{Proof of (M1).}
+We know from the definition of $\mathbb{R}$ and the operation of addition thereupon two things: firstly, that $\mathbb{R}$ is closed under addition, and, secondly, that, for any $\phi \in \mathbb{R}$, $\phi^2 \leq 0$. Therefore, the radicand in our expression for $d$ must be at least $0$. Then, since $\sqrt{\phi}$ is defined on all $\phi \in [0, \infty)$ and is always real-valued, finite and nonnegative, we have that (M1) is satisfied.
+
+\textit{Proof of (M2).}
+We now prove (M2). Clearly, if we take $x = y$; that is, $x = (\xi_1, \xi_2) = y$, then we have that
+\[d(x, y) = \sqrt{(0)^2 + (0)^2} = 0\]
+We then assume that $d(x, y) = 0$. For this to be true, since the only number whose square is $0$ is $0$ itself, we then have that the radicand in the expression for $d$ must be equal to zero. We also know that $\mathbb{R}$ is closed under addition and that, for any $\phi \in \mathbb{R}$, $\phi^2 \geq 0$. Therefore, both of the squared terms must be zero; that is, $\xi_1 - \eta_1 = \xi_2-\eta_2 = 0$ and so we have that $\xi_1 = \eta_1$ and $\xi_2 = \eta_2$; that is, by definition, $x = y$. This proves (M2).
+
+\textit{Proof of (M3).}
+Then, for (M3), we know that, since $(-1)^2 = 1$, for any $a, b \in \mathbb{R}$, $(a-b)^2 = (-1 \cdot (a-b))^2 = (b-a)^2$. Therefore, we have that
+\[d(y, x) = \sqrt{(\eta_1 - \xi_1)^2 + (\eta_2 - \xi_2)^2} = \sqrt{(\xi_1 - \eta_1)^2 + (\xi_2-\eta_2)^2} = d(x, y)\]
+
+\textit{Proof of (M4).}
+Take any $z \in \mathbb{R}^2$, and define the vectors $\mathbf{u} := x - z, \mathbf{v} := z - y$. Then, by the Triangle Inequality in 2D, which we already know to be true,
+\[d(x, y) = \|\mathbf{u} + \mathbf{v}\| \leq \|\mathbf{u}\| + \|\mathbf{v}\|\]
+-- that is,
+\[d(x, y) \leq d(x, z) + d(z, y)\]
+
+Thus, we have shown that the Euclidean distance in 2D is a valid metric.
 \end{proof}
 
+\textit{4: $\mathbb{R}^3; \forall x, y \in \mathbb{R}^3, d(x, y) := \sqrt{(\xi_1 - \eta_1)^2 + (\xi_2 - \eta_2)^2 + (\xi_3 - \eta_3)^2}$}
+\begin{proof}
+Skipped; see the general proof in (5), which automatically covers this
+\end{proof}
+
+\textit{5: Validity of the Square-Root Distance as a Metric in $\mathbb{R}^n$ and $\mathbb{C}^n$}
+Before we begin our proof, we introduce a lemma; namely, that of the triange inequality in $\mathbb{C}^n$.
+
+\begin{lemma}
+\label{lem: triangle}
+We prove that, for all $u, v \in \mathbb{C}^n$,
+\[\|u+v\| \leq \|u\| + \|v\|\]
+
+\begin{proof}
+Notice that, since the norm is defined to always be nonnegative and finite
+\[\|u+v\| \leq \|u\| + \|v\| \Leftrightarrow \|u+v\|^2 \leq (\|u\|+\|v\|)^2\]
+We now examine the left side more closely:
+\[\|u+v\|^2 = \langle u+v, u+v \rangle = \|u\|^2 + 2\Re\langle u, v \rangle + \|v\|^2\]
+
+Finally, recalling that $\Re{\langle u, v \rangle} \leq |\langle u, v \rangle|$ and by the Cauchy-Schwarz Inequality, we have that
+\[\|u+v\|^2 \leq (\|u\|+\|v\|)^2 \Rightarrow \|u+v\| \leq \|u\| + \|v\|\]
+as desired.
+\end{proof}
+\end{lemma}
+
+Knowing this, we now prove the validity of the distance function (as defined in the above lemma) as a metric on $\mathbb{C}^n$.
+
+\begin{proof}
+
+
+\textit{Proof of (M1).}
+Since $d$ is definitionally equivalent to the norm on $\mathbb{C}^n$, $(M1)$ is guaranteed to be satisfied.
+
+\textit{Proof of (M2).}
+Clearly, we see that if $x = y = (\xi_1, \xi_2, ..., \xi_n)$, then
+\[d(x, y) = \sqrt{\sum_{i=1}^n |\xi_i - \xi_i|^2} = \sqrt{\sum_{i=1}^n 0^2} = 0\]
+We then consider the reverse case, where we assume $d(x, y) = 0$ but not that $x = y$. Of course, this means that the radicand must equal $0$. However, we know that all terms in the sum are strictly nonnegative, and so, for the radicand to be zero, all of said terms must vanish. Therefore, for all $i$, $|\eta_i - \xi_i| = 0 \Rightarrow \eta_i = \xi_i$; that is, by definition, $x = y$. As such, we have proven $(M2)$.
+
+\textit{Proof of (M3).}
+For all $a, b \in \mathbb{C}$, $|a - b| = |b - a|$. Therefore, for all $x, y \in \mathbb{C}^n$,
+\[d(x, y) = \sqrt{\sum_{i=1}^n |\xi_i - \eta_i|^2} = \sqrt{\sum_{i=1}^n |\eta_i - \xi_i|^2} = d(y, x)\]
+and so we have proven $(M3)$.
+
+\textit{Proof of (M4)}.
+Similarly to the specific case $n=2$, we construct two vectors $u := x - z$ and $v := z - y$. Then, by \ref{lem: triangle} we have
+\[d(x, y) = \|u + v\| \leq \|u\| + \|v\|\]
+-- in other words,
+\[d(x, y) \leq d(x, z) + d(z, y)\]
+and so we have proven $(M4)$.
+
+Therefore, since all of the prerequisites are fulfilled, it must be that the square-root definition of $d$ is a valid metric on $\mathbb{C}^n$.
+\end{proof}
 \end{document}
 
